@@ -1,0 +1,22 @@
+<div class="container mt-4">
+  <div class="card mb-4 shadow-sm border-0 rounded-3">
+    <div class="card-header bg-white border-bottom-0 pt-3">
+      <h3>Új film hozzáadása</h3>
+    </div>
+    <div class="card-body">
+      <div class="row g-2">
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Cím" [(ngModel)]="newFilm.title"></div>
+        <div class="col-md-2">
+          <input type="number" class="form-control" placeholder="Év" [(ngModel)]="newFilm.releaseYear"></div>
+        <div class="col-md-3">
+          <input type="text" class="form-control" placeholder="Rendező" [(ngModel)]="newFilm.director"></div>
+        <div class="col-md-2">
+          <input type="text" class="form-control" placeholder="Műfaj" [(ngModel)]="newFilm.genre"></div>
+        <div class="col-md-2">
+          <button class="btn btn-primary w-100 rounded-pill" (click)="saveFilm()">Hozzáadás</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

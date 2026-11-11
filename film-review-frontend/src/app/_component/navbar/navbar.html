@@ -1,0 +1,48 @@
+<nav style="background: #333; padding: 15px; display: flex;
+justify-content: space-between; align-items: center; color: white;">
+
+  <div style="display: flex; gap: 20px;">
+    <a routerLink="/films" style="color: white;
+    text-decoration: none; font-weight: bold;">Filmek</a>
+
+    <a routerLink="/reviews" style="color: white;
+    text-decoration: none; font-weight: bold;">Értékelések</a>
+
+    <a routerLink="/films/new" style="color: white;
+    text-decoration: none; font-weight: bold;">Új film</a>
+  </div>
+
+  <div style="flex-grow: 1; display: flex;
+  justify-content: center; gap: 15px; align-items: center;">
+    <input
+      type="text"
+      [placeholder]="filterService.currentPage() === 'films' ?
+      'Keresés cím alapján...' : 'Keresés szerző alapján...'"
+      (input)="onSearchChange($any($event.target).value)"
+      style="padding: 8px 12px; border-radius: 6px;
+      border: 1px solid #ccc; outline: none; width: 220px;"
+    >
+
+    <select
+      (change)="onSortChange($any($event.target).value)"
+      style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc;
+      outline: none; background-color: white; cursor: pointer;"
+    >
+      @if (filterService.currentPage() === 'films') {
+        <option value="title_asc">Cím (A-Z)</option>
+        <option value="title_desc">Cím (Z-A)</option>
+        <option value="rating_desc">Legjobb film</option>
+        <option value="rating_asc">Legrosszabb film</option>
+        <option value="runtime_asc">Legrövidebb film</option>
+        <option value="runtime_desc">Leghosszabb film</option>
+      } @else {
+        <option value="author_asc">Szerző (A-Z)</option>
+        <option value="author_desc">Szerző (Z-A)</option>
+        <option value="rating_desc">Legjobb értékelés</option>
+        <option value="rating_asc">Legrosszabb értékelés</option>
+        <option value="length_desc">Leghosszabb hozzászólás</option>
+        <option value="length_asc">Legrövidebb hozzászólás</option>
+      }
+    </select>
+  </div>
+</nav>
