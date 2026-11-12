@@ -6,13 +6,20 @@
     <div class="card-body">
       <div class="row g-2">
         <div class="col-md-3">
-          <input type="text" class="form-control" placeholder="Cím" [(ngModel)]="newFilm.title"></div>
+          <input type="text" class="form-control" placeholder="Cím" [(ngModel)]="newFilm.title">
+        </div>
+        <div class="col-md-1">
+          <input type="number" class="form-control" placeholder="Év" [(ngModel)]="newFilm.releaseYear">
+        </div>
         <div class="col-md-2">
-          <input type="number" class="form-control" placeholder="Év" [(ngModel)]="newFilm.releaseYear"></div>
-        <div class="col-md-3">
-          <input type="text" class="form-control" placeholder="Rendező" [(ngModel)]="newFilm.director"></div>
+          <input type="text" class="form-control" placeholder="Rendező" [(ngModel)]="newFilm.director">
+        </div>
         <div class="col-md-2">
-          <input type="text" class="form-control" placeholder="Műfaj" [(ngModel)]="newFilm.genre"></div>
+          <input type="text" class="form-control" placeholder="Műfaj" [(ngModel)]="newFilm.genre">
+        </div>
+        <div class="col-md-2">
+          <input type="number" class="form-control" placeholder="Játékidő (perc)" [(ngModel)]="newFilm.runtime">
+        </div>
         <div class="col-md-2">
           <button class="btn btn-primary w-100 rounded-pill" (click)="saveFilm()">Hozzáadás</button>
         </div>

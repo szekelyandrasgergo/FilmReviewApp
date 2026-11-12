@@ -51,6 +51,7 @@ public class FilmControllerImpl implements FilmController{
                     f.setReleaseYear(film.getReleaseYear());
                     f.setDirector(film.getDirector());
                     f.setGenre(film.getGenre());
+                    f.setRuntime(film.getRuntime());
                     return repository.save(f);
                 }).orElseThrow();
     }

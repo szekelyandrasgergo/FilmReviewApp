@@ -7,5 +7,5 @@ export const routes: Routes = [
   { path: '', redirectTo: '/films', pathMatch: 'full' },
   { path: 'films', component: FilmListComponent },
   { path: 'films/new', component: FilmCreateComponent },
-  { path: 'reviews', component: ReviewListComponent }
+  { path: 'reviews', component: ReviewListComponent },
 ];
