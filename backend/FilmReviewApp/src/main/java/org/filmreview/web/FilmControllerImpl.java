@@ -91,4 +91,9 @@ public class FilmControllerImpl implements FilmController{
     public List<Film> getShortest() {
         return repository.findAllOrderByRuntimeAsc();
     }
+
+    @Override
+    public List<GenreStatResult> getGenreStats() {
+        return repository.getGenreStatistics();
+    }
 }

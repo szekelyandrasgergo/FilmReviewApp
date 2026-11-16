@@ -6,6 +6,7 @@ import { Film } from '../../_model/film';
 import { Review } from '../../_model/review';
 import { FormsModule } from '@angular/forms';
 import { FilterService } from '../navbar/navbar';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-film-list',
@@ -19,6 +20,7 @@ export class FilmListComponent implements OnInit {
   private reviewService = inject(ReviewService);
   private filterService = inject(FilterService);
   private cdr = inject(ChangeDetectorRef);
+  private route = inject(ActivatedRoute);
 
   films = signal<Film[]>([]);
 
@@ -28,7 +30,8 @@ export class FilmListComponent implements OnInit {
     const sort = this.filterService.sortOrder();
 
     if (query) {
-      result = result.filter(f => f.title.toLowerCase().startsWith(query));
+      result = result.filter(f => f.title.toLowerCase().startsWith(query)
+      || f.genre.toLowerCase().includes(query));
     }
 
     if (sort === 'title_asc') {
@@ -82,6 +85,15 @@ export class FilmListComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.route.queryParams.subscribe(params => {
+      const genre = params['genre'];
+      if (genre) {
+        this.filterService.searchQuery.set(genre);
+      } else {
+        this.filterService.searchQuery.set('');
+      }
+    });
+
     this.loadFilms();
   }
 

@@ -44,4 +44,7 @@ public interface FilmController {
 
     @GetMapping("/api/film/shortest")
     List<Film> getShortest();
+
+    @GetMapping("/api/film/stats/genres")
+    List<GenreStatResult> getGenreStats();
 }

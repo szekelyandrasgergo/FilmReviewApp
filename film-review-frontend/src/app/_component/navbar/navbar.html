@@ -10,6 +10,9 @@ justify-content: space-between; align-items: center; color: white;">
 
     <a routerLink="/films/new" style="color: white;
     text-decoration: none; font-weight: bold;">Új film</a>
+
+    <a routerLink="/dashboard" style="color: white;
+    text-decoration: none; font-weight: bold;">Statisztikák</a>
   </div>
 
   <div style="flex-grow: 1; display: flex;
@@ -17,7 +20,7 @@ justify-content: space-between; align-items: center; color: white;">
     <input
       type="text"
       [placeholder]="filterService.currentPage() === 'films' ?
-      'Keresés cím alapján...' : 'Keresés szerző alapján...'"
+      'Keresés cím vagy műfaj alapján...' : 'Keresés szerző alapján...'"
       (input)="onSearchChange($any($event.target).value)"
       style="padding: 8px 12px; border-radius: 6px;
       border: 1px solid #ccc; outline: none; width: 220px;"

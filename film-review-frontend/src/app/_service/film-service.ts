@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Film } from '../_model/film';
+import { GenreStatResult } from '../_model/genre-stat-result';
 
 @Injectable({
   providedIn: 'root'
@@ -44,5 +45,9 @@ export class FilmService {
 
   getShortest(): Observable<Film[]> {
     return this.http.get<Film[]>(`${this.apiUrl}/shortest`);
+  }
+
+  getGenreStats(): Observable<GenreStatResult[]> {
+    return this.http.get<GenreStatResult[]>(`${this.apiUrl}/stats/genres`);
   }
 }
