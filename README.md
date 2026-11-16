@@ -1,6 +1,6 @@
 # Film Review Application 🎬
 
-Egy full-stack webalkalmazás, amely filmek és a hozzájuk tartozó felhasználói értékelések kezelésére szolgál.
+Egy full-stack webalkalmazás, amely filmek és a hozzájuk tartozó felhasználói értékelések (review-k) kezelésére szolgál.
 
 ## Technológiák
 *   **Backend:** Java 25, Spring Boot 4, Spring Data JPA, Spring Security (HTTP Basic), H2 adatbázis
@@ -10,8 +10,9 @@ Egy full-stack webalkalmazás, amely filmek és a hozzájuk tartozó felhasznál
 ## Fő funkciók
 *   **Filmek kezelése:** Teljes CRUD (létrehozás, listázás, szerkesztés, törlés).
 *   **Értékelések kezelése:** Felhasználói vélemények és 1-10-es pontszámok hozzáadása filmekhez.
-*   **Keresés és rendezés:** Filmek keresése cím alapján, rendezés cím, játékidő és átlagértékelés szerint.
+*   **Keresés és rendezés:** Filmek keresése cím vagy műfaj alapján, rendezés cím, játékidő és átlagértékelés szerint.
 *   **Dinamikus átlag:** A filmek mellett megjelenő átlagértékelés (színkódolva: zöld/sárga/piros).
+*   **Statisztikák (Dashboard):** Interaktív műfajstatisztikák (kördiagramok, oszlopdiagramok) a legjobb filmek és a kategóriák összehasonlításához.
 *   **Autentikáció:** A végpontok Spring Security-val védettek (HTTP Basic).
 
 ## Futtatás
